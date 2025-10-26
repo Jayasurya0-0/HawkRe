@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAWKRE - Login</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config = { theme: { extend: { colors: { primary: '#06b6d4', secondary: '#065f46' }, borderRadius: { 'none': '0px', 'sm': '4px', DEFAULT: '8px', 'md': '12px', 'lg': '16px', 'xl': '20px', '2xl': '24px', '3xl': '32px', 'full': '9999px', 'button': '8px' } } } }</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+        }
+
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .custom-checkbox:checked+.checkbox-icon {
+            background-color:#06b6d4;
+            border-color: #06b6d4;
+        }
+
+        .custom-checkbox:checked+.checkbox-icon i {
+            display: block;
+        }
+
+        .password-toggle:hover {
+            color: #06b6d4;
+        }
+
+        .login-card {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%234caf50' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container px-4">
+        <div class="w-full max-w-md">
+            <!-- Alert Message Area (hidden by default) -->
+            <div id="alertMessage" class="mb-4 hidden">
+                <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded relative" role="alert">
+                    <span class="block sm:inline" id="alertText">Invalid email or password.</span>
+                    <button type="button" class="absolute top-0 bottom-0 right-0 px-4 py-3"
+                        onclick="document.getElementById('alertMessage').classList.add('hidden')">
+                        <span class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-close-line"></i>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Login Card -->
+            <div class="login-card bg-white rounded-xl p-8 w-full">
+                <!-- Logo -->
+                 <div class="text-center mb-8">
+                <div class="w-32 h-32 mx-auto mb-4">
+                    <img src="Images/Logo-removebg-preview.png"
+                        alt="logo" class="w-full h-full object-contain">
+                </div>  <p class="text-gray-600">Welcome to HAWKRE .</p>
+                </div>
+                
+
+                <!-- Login Form -->
+                <form id="loginForm">
+                    <!-- Email Input -->
+                    <div class="mb-5">
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="w-5 h-5 flex items-center justify-center text-gray-400">
+                                    <i class="ri-mail-line"></i>
+                                </span>
+                            </div>
+                            <input type="email" id="email" name="email"
+                                class="pl-10 pr-4 py-3 w-full bg-gray-50 border-none rounded text-gray-900 focus:ring-2 focus:ring-primary focus:bg-white text-sm"
+                                placeholder="your@email.com" required>
+                        </div>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="mb-5">
+                        <div class="flex justify-between items-center mb-1">
+                            <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                            <a href="#" class="text-sm text-primary hover:text-primary/80 font-medium">Forgot
+                                password?</a>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <span class="w-5 h-5 flex items-center justify-center text-gray-400">
+                                    <i class="ri-lock-line"></i>
+                                </span>
+                            </div>
+                            <input type="password" id="password" name="password"
+                                class="pl-10 pr-10 py-3 w-full bg-gray-50 border-none rounded text-gray-900 focus:ring-2 focus:ring-primary focus:bg-white text-sm"
+                                placeholder="••••••••" required>
+                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                                <button type="button" id="togglePassword"
+                                    class="password-toggle w-5 h-5 flex items-center justify-center text-gray-400 hover:text-gray-600 transition-colors">
+                                    <i class="ri-eye-line"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Remember Me -->
+                    <div class="flex items-center justify-between mb-6">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="custom-checkbox opacity-0 absolute h-5 w-5" id="remember">
+                            <div
+                                class="checkbox-icon h-5 w-5 border border-gray-300 rounded flex items-center justify-center bg-white">
+                                <i class="ri-check-line text-white text-xs hidden"></i>
+                            </div>
+                            <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                        </label>
+                    </div>
+
+                    <!-- Login Button -->
+                    <a href="Index.html" type="submit" id="loginButton"
+                        class="w-full bg-primary text-white py-3 rounded-button font-medium hover:bg-primary/90 transition-all flex items-center justify-center whitespace-nowrap">
+                        <span>Log in</span>
+                        <div id="loadingSpinner" class="ml-2 hidden">
+                            <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
+                                    stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor"
+                                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                                </path>
+                            </svg>
+                        </div>
+                    </a>
+
+                    <!-- Divider -->
+                    <div class="flex items-center my-6">
+                        <div class="flex-grow border-t border-gray-200"></div>
+                        <span class="flex-shrink mx-4 text-sm text-gray-400">or continue with</span>
+                        <div class="flex-grow border-t border-gray-200"></div>
+                    </div>
+
+                    <!-- Social Login Buttons -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <button type="button"
+                            class="flex items-center justify-center py-2.5 px-4 border border-gray-300 rounded-button bg-white hover:bg-gray-50 transition-colors whitespace-nowrap">
+                            <span class="w-5 h-5 flex items-center justify-center mr-2">
+                                <i class="ri-google-fill text-lg"></i>
+                            </span>
+                            <span class="text-sm font-medium text-gray-700">Google</span>
+                        </button>
+                        <button type="button"
+                            class="flex items-center justify-center py-2.5 px-4 border border-gray-300 rounded-button bg-white hover:bg-gray-50 transition-colors whitespace-nowrap">
+                            <span class="w-5 h-5 flex items-center justify-center mr-2">
+                                <i class="ri-facebook-fill text-lg"></i>
+                            </span>
+                            <span class="text-sm font-medium text-gray-700">Facebook</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Sign Up Link -->
+            <div class="text-center mt-6">
+                <p class="text-gray-600">
+                    Don't have an account?
+                    <a href="Signin.html" class="text-primary font-medium hover:underline">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Password visibility toggle
+            const togglePassword = document.getElementById('togglePassword');
+            const password = document.getElementById('password');
+
+            togglePassword.addEventListener('click', function () {
+                const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+                password.setAttribute('type', type);
+
+                // Toggle icon
+                const icon = this.querySelector('i');
+                if (type === 'text') {
+                    icon.classList.remove('ri-eye-line');
+                    icon.classList.add('ri-eye-off-line');
+                } else {
+                    icon.classList.remove('ri-eye-off-line');
+                    icon.classList.add('ri-eye-line');
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Custom checkbox functionality
+            const checkbox = document.getElementById('remember');
+            const checkIcon = document.querySelector('.checkbox-icon i');
+
+            checkbox.addEventListener('change', function () {
+                if (this.checked) {
+                    checkIcon.classList.remove('hidden');
+                    this.parentElement.querySelector('.checkbox-icon').classList.add('bg-primary', 'border-primary');
+                } else {
+                    checkIcon.classList.add('hidden');
+                    this.parentElement.querySelector('.checkbox-icon').classList.remove('bg-primary', 'border-primary');
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Form submission with loading state
+            const loginForm = document.getElementById('loginForm');
+            const loginButton = document.getElementById('loginButton');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const alertMessage = document.getElementById('alertMessage');
+
+            loginForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // Show loading state
+                loginButton.disabled = true;
+                loginButton.querySelector('span').textContent = 'Logging in';
+                loadingSpinner.classList.remove('hidden');
+
+                // Simulate API call
+                setTimeout(function () {
+                    // Hide loading state
+                    loginButton.disabled = false;
+                    loginButton.querySelector('span').textContent = 'Log in';
+                    loadingSpinner.classList.add('hidden');
+
+                    // For demo purposes, show error message
+                    // In a real app, you would check the response from your API
+                    const email = document.getElementById('email').value;
+                    if (email === 'demo@example.com') {
+                        window.location.href = '/dashboard';
+                    } else {
+                        alertMessage.classList.remove('hidden');
+                    }
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+
+</html>

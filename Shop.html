@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAWKRE - Shop Smart Swimwear</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#06b6d4',
+                        secondary: '#0891b2'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <style>
+        :where([class^="ri-"])::before { content: "\f3c2"; }
+        
+        .filter-checkbox {
+            appearance: none;
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid #d1d5db;
+            border-radius: 4px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .filter-checkbox:checked {
+            background-color: #06b6d4;
+            border-color: #06b6d4;
+        }
+        
+        .filter-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 0.875rem;
+            font-weight: bold;
+        }
+        
+        .range-slider {
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #e5e7eb;
+            outline: none;
+        }
+        
+        .range-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #06b6d4;
+            cursor: pointer;
+        }
+        
+        .range-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #06b6d4;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .cart-slide {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .cart-slide.open {
+            transform: translateX(0);
+        }
+        
+        .modal-backdrop {
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-['Inter']">
+    <header class="bg-white/95 backdrop-blur-sm fixed w-full top-0 z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center ">
+					 <img src="Images/Logo-removebg-preview.png"
+                            alt="Logo" class="h-20 mr-0">
+                    <h1 class="font-[''] text-3xl text-primary">HAWKRE</h1>
+                    
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="Index.html" data-readdy="true" class="text-gray-700 hover:text-primary transition-colors">Home</a>
+                    <a href="Shop.html" class="text-primary font-semibold">Shop</a>
+                    <a href="#size-guide" class="text-gray-700 hover:text-primary transition-colors">Size Guide</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary transition-colors">Contact</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <div class="relative hidden md:block">
+                        <input type="text" placeholder="Search products..." class="w-64 pl-10 pr-4 py-2 border border-gray-300 !rounded-button text-sm focus:outline-none focus:border-primary">
+                        <div class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 flex items-center justify-center">
+                            <i class="ri-search-line text-gray-400 text-sm"></i>
+                        </div>
+                    </div>
+                    <button id="cart-toggle" class="relative bg-primary text-white p-2 !rounded-button hover:bg-secondary transition-colors">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-shopping-cart-line text-lg"></i>
+                        </div>
+
+                       
+                    </button>
+                      <a href="Signin.html" ><button id="cart-toggle" class="relative bg-primary text-white p-2 !rounded-button hover:bg-secondary transition-colors">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-user-line text-lg"></i>
+                        </div>
+                    </button></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="pt-16 min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex gap-8">
+                <aside class="w-80 bg-white rounded-xl p-6 h-fit sticky top-24">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-6">Filters</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-3">Age Range</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="age" value="2-4">
+                                    <span class="text-gray-700">2-4 years</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="age" value="5-8">
+                                    <span class="text-gray-700">5-8 years</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="age" value="9-12">
+                                    <span class="text-gray-700">9-12 years</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="age" value="13-16">
+                                    <span class="text-gray-700">13-16 years</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-3">Size</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="size" value="XS">
+                                    <span class="text-gray-700">XS (Extra Small)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="size" value="S">
+                                    <span class="text-gray-700">S (Small)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="size" value="M">
+                                    <span class="text-gray-700">M (Medium)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="size" value="L">
+                                    <span class="text-gray-700">L (Large)</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="size" value="XL">
+                                    <span class="text-gray-700">XL (Extra Large)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-3">Features</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="features" value="smart-monitoring">
+                                    <span class="text-gray-700">Smart Monitoring</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="features" value="buoyancy-control">
+                                    <span class="text-gray-700">Buoyancy Control</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="features" value="uv-protection">
+                                    <span class="text-gray-700">UV Protection</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="features" value="sensory-friendly">
+                                    <span class="text-gray-700">Sensory-Friendly</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-3">Price Range</h4>
+                            <div class="space-y-3">
+                                <input type="range" min="2000" max="10000" value="6000" class="range-slider" id="price-range">
+                                <div class="flex justify-between text-sm text-gray-600">
+                                    <span>₹2,000</span>
+                                    <span id="price-value">₹6,000</span>
+                                    <span>₹10,000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="font-medium text-gray-900 mb-3">Customer Rating</h4>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="rating" value="5">
+                                    <div class="flex items-center space-x-1">
+                                        <div class="flex text-primary">
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                        </div>
+                                        <span class="text-gray-700 text-sm">5 Stars</span>
+                                    </div>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="rating" value="4">
+                                    <div class="flex items-center space-x-1">
+                                        <div class="flex text-primary">
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-line text-sm"></i>
+                                        </div>
+                                        <span class="text-gray-700 text-sm">4+ Stars</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="w-full bg-gray-100 text-gray-700 py-2 !rounded-button hover:bg-gray-200 transition-colors whitespace-nowrap">
+                            Clear All Filters
+                        </button>
+                    </div>
+                </aside>
+
+                <main class="flex-1">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h1 class="text-3xl font-bold text-gray-900">Smart Swimwear Collection</h1>
+                            <p class="text-gray-600 mt-1">Adaptive swimwear designed for every child</p>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="relative">
+                                <button class="flex items-center space-x-2 bg-white border border-gray-300 px-4 py-2 !rounded-button text-sm hover:border-primary transition-colors">
+                                    <span>Sort by: Popularity</span>
+                                    <div class="w-4 h-4 flex items-center justify-center">
+                                        <i class="ri-arrow-down-s-line text-sm"></i>
+                                    </div>
+                                </button>
+                            </div>
+                            <button id="comparison-toggle" class="bg-primary text-white px-4 py-2 !rounded-button text-sm hover:bg-secondary transition-colors whitespace-nowrap">
+                                Compare (<span id="compare-count">0</span>)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="products-grid">
+                        <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow product-card" data-product='{"id": 1, "name": "AquaFlex Pro", "price": 6999, "age": "4-12", "rating": 5, "features": ["smart-monitoring", "buoyancy-control", "uv-protection"], "sizes": ["S", "M", "L", "XL"]}'>
+                            <div class="relative">
+                                <img src="https://readdy.ai/api/search-image?query=Bright%20blue%20adaptive%20swimsuit%20for%20children%20with%20special%20needs%2C%20comfortable%20design%20with%20adjustable%20straps%2C%20modern%20sporty%20style%2C%20clean%20white%20background%2C%20product%20photography%2C%20high%20quality%20fabric%20texture%2C%20inclusive%20design%20features%2C%20safety%20elements%20visible&width=400&height=300&seq=shop1&orientation=landscape" alt="AquaFlex Pro" class="w-full h-48 object-cover object-top">
+                                <button class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-gray-50 transition-colors compare-btn">
+                                    <i class="ri-add-line text-gray-600 text-sm"></i>
+                                </button>
+                                <div class="absolute top-3 left-3 bg-primary text-white px-2 py-1 rounded text-xs font-medium">
+                                    Best Seller
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">AquaFlex Pro</h3>
+                                <p class="text-gray-600 text-sm mb-3">Advanced adaptive swimsuit with full smart monitoring and safety alerts</p>
+                                <div class="flex items-center space-x-2 mb-3">
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-smartphone-line text-primary text-xs"></i>
+                                    </div>
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-lifebuoy-line text-primary text-xs"></i>
+                                    </div>
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-sun-line text-primary text-xs"></i>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center space-x-1">
+                                        <div class="flex text-primary">
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                        </div>
+                                        <span class="text-gray-500 text-sm">(127)</span>
+                                    </div>
+                                    <span class="text-gray-500 text-sm">Ages 4-12</span>
+                                </div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-2xl font-bold text-primary">₹6,999</span>
+                                    <button class="quick-view-btn text-primary text-sm hover:underline">Quick View</button>
+                                </div>
+                                <button class="w-full bg-primary text-white py-2 !rounded-button font-medium hover:bg-secondary transition-colors add-to-cart whitespace-nowrap" data-product-id="1">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow product-card" data-product='{"id": 2, "name": "SwimSafe Junior", "price": 4299, "age": "2-8", "rating": 5, "features": ["buoyancy-control", "uv-protection", "sensory-friendly"], "sizes": ["XS", "S", "M", "L"]}'>
+                            <div class="relative">
+                                <img src="Images/SS.jpg" alt="SwimSafe Junior" class="w-full h-48 object-cover object-top">
+                                <button class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-gray-50 transition-colors compare-btn">
+                                    <i class="ri-add-line text-gray-600 text-sm"></i>
+                                </button>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">SwimSafe Junior</h3>
+                                <p class="text-gray-600 text-sm mb-3">Entry-level smart swimwear with essential safety features for younger children</p>
+                                <div class="flex items-center space-x-2 mb-3">
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-lifebuoy-line text-primary text-xs"></i>
+                                    </div>
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-sun-line text-primary text-xs"></i>
+                                    </div>
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-heart-line text-primary text-xs"></i>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center space-x-1">
+                                        <div class="flex text-primary">
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                        </div>
+                                        <span class="text-gray-500 text-sm">(89)</span>
+                                    </div>
+                                    <span class="text-gray-500 text-sm">Ages 2-8</span>
+                                </div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-2xl font-bold text-primary">₹4,299</span>
+                                    <button class="quick-view-btn text-primary text-sm hover:underline">Quick View</button>
+                                </div>
+                                <button class="w-full bg-primary text-white py-2 !rounded-button font-medium hover:bg-secondary transition-colors add-to-cart whitespace-nowrap" data-product-id="2">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow product-card" data-product='{"id": 3, "name": "AquaTech Elite", "price": 8999, "age": "8-16", "rating": 5, "features": ["smart-monitoring", "buoyancy-control", "uv-protection"], "sizes": ["M", "L", "XL"]}'>
+                            <div class="relative">
+                                <img src="https://readdy.ai/api/search-image?query=Bright%20green%20adaptive%20swimsuit%20for%20teenagers%20with%20special%20needs%2C%20sporty%20design%20with%20advanced%20accessibility%20features%2C%20modern%20cut%2C%20clean%20white%20background%2C%20product%20photography%2C%20premium%20quality%20materials%2C%20smart%20technology%20integration%20visible&width=400&height=300&seq=shop3&orientation=landscape" alt="AquaTech Elite" class="w-full h-48 object-cover object-top">
+                                <button class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-gray-50 transition-colors compare-btn">
+                                    <i class="ri-add-line text-gray-600 text-sm"></i>
+                                </button>
+                                <div class="absolute top-3 left-3 bg-green-500 text-white px-2 py-1 rounded text-xs font-medium">
+                                    Premium
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">AquaTech Elite</h3>
+                                <p class="text-gray-600 text-sm mb-3">Premium smart swimwear with advanced adaptive features for teens</p>
+                                <div class="flex items-center space-x-2 mb-3">
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-smartphone-line text-primary text-xs"></i>
+                                    </div>
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-lifebuoy-line text-primary text-xs"></i>
+                                    </div>
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-sun-line text-primary text-xs"></i>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center space-x-1">
+                                        <div class="flex text-primary">
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                        </div>
+                                        <span class="text-gray-500 text-sm">(64)</span>
+                                    </div>
+                                    <span class="text-gray-500 text-sm">Ages 8-16</span>
+                                </div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-2xl font-bold text-primary">₹8,999</span>
+                                    <button class="quick-view-btn text-primary text-sm hover:underline">Quick View</button>
+                                </div>
+                                <button class="w-full bg-primary text-white py-2 !rounded-button font-medium hover:bg-secondary transition-colors add-to-cart whitespace-nowrap" data-product-id="3">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow product-card" data-product='{"id": 4, "name": "FlexiSwim Basic", "price": 2999, "age": "3-10", "rating": 4, "features": ["uv-protection", "sensory-friendly"], "sizes": ["XS", "S", "M", "L"]}'>
+                            <div class="relative">
+                                <img src="https://readdy.ai/api/search-image?query=Purple%20adaptive%20swimsuit%20for%20children%20with%20mobility%20challenges%2C%20comfortable%20design%20with%20easy%20access%20features%2C%20soft%20fabric%20texture%2C%20clean%20white%20background%2C%20product%20photography%2C%20inclusive%20design%20elements%2C%20gentle%20colors&width=400&height=300&seq=shop4&orientation=landscape" alt="FlexiSwim Basic" class="w-full h-48 object-cover object-top">
+                                <button class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-gray-50 transition-colors compare-btn">
+                                    <i class="ri-add-line text-gray-600 text-sm"></i>
+                                </button>
+                                <div class="absolute top-3 left-3 bg-orange-500 text-white px-2 py-1 rounded text-xs font-medium">
+                                    Budget Friendly
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">FlexiSwim Basic</h3>
+                                <p class="text-gray-600 text-sm mb-3">Comfortable adaptive swimwear with basic smart features</p>
+                                <div class="flex items-center space-x-2 mb-3">
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-sun-line text-primary text-xs"></i>
+                                    </div>
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-heart-line text-primary text-xs"></i>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center space-x-1">
+                                        <div class="flex text-primary">
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-line text-sm"></i>
+                                        </div>
+                                        <span class="text-gray-500 text-sm">(156)</span>
+                                    </div>
+                                    <span class="text-gray-500 text-sm">Ages 3-10</span>
+                                </div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-2xl font-bold text-primary">₹2,999</span>
+                                    <button class="quick-view-btn text-primary text-sm hover:underline">Quick View</button>
+                                </div>
+                                <button class="w-full bg-primary text-white py-2 !rounded-button font-medium hover:bg-secondary transition-colors add-to-cart whitespace-nowrap" data-product-id="4">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow product-card" data-product='{"id": 5, "name": "SensorySwim Plus", "price": 5499, "age": "4-14", "rating": 5, "features": ["sensory-friendly", "uv-protection", "buoyancy-control"], "sizes": ["S", "M", "L"]}'>
+                            <div class="relative">
+                                <img src="https://readdy.ai/api/search-image?query=Bright%20yellow%20adaptive%20swimsuit%20for%20children%20with%20sensory%20needs%2C%20soft%20sensory-friendly%20fabric%2C%20comfortable%20fit%2C%20clean%20white%20background%2C%20product%20photography%2C%20special%20needs%20swimwear%2C%20calming%20design%20elements&width=400&height=300&seq=shop5&orientation=landscape" alt="SensorySwim Plus" class="w-full h-48 object-cover object-top">
+                                <button class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-gray-50 transition-colors compare-btn">
+                                    <i class="ri-add-line text-gray-600 text-sm"></i>
+                                </button>
+                                <div class="absolute top-3 left-3 bg-purple-500 text-white px-2 py-1 rounded text-xs font-medium">
+                                    Sensory Special
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">SensorySwim Plus</h3>
+                                <p class="text-gray-600 text-sm mb-3">Specially designed for children with sensory sensitivities</p>
+                                <div class="flex items-center space-x-2 mb-3">
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-heart-line text-primary text-xs"></i>
+                                    </div>
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-sun-line text-primary text-xs"></i>
+                                    </div>
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-lifebuoy-line text-primary text-xs"></i>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center space-x-1">
+                                        <div class="flex text-primary">
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                        </div>
+                                        <span class="text-gray-500 text-sm">(92)</span>
+                                    </div>
+                                    <span class="text-gray-500 text-sm">Ages 4-14</span>
+                                </div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-2xl font-bold text-primary">₹5,499</span>
+                                    <button class="quick-view-btn text-primary text-sm hover:underline">Quick View</button>
+                                </div>
+                                <button class="w-full bg-primary text-white py-2 !rounded-button font-medium hover:bg-secondary transition-colors add-to-cart whitespace-nowrap" data-product-id="5">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow product-card" data-product='{"id": 6, "name": "AdaptiveMax Pro", "price": 7799, "age": "6-16", "rating": 5, "features": ["smart-monitoring", "buoyancy-control", "uv-protection", "sensory-friendly"], "sizes": ["M", "L", "XL"]}'>
+                            <div class="relative">
+                                <img src="https://readdy.ai/api/search-image?query=Multi-colored%20adaptive%20swimsuit%20for%20children%20with%20physical%20disabilities%2C%20innovative%20design%20with%20accessibility%20features%2C%20modern%20style%2C%20clean%20white%20background%2C%20product%20photography%2C%20premium%20adaptive%20swimwear%2C%20smart%20technology%20integration&width=400&height=300&seq=shop6&orientation=landscape" alt="AdaptiveMax Pro" class="w-full h-48 object-cover object-top">
+                                <button class="absolute top-3 right-3 w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-gray-50 transition-colors compare-btn">
+                                    <i class="ri-add-line text-gray-600 text-sm"></i>
+                                </button>
+                                <div class="absolute top-3 left-3 bg-blue-500 text-white px-2 py-1 rounded text-xs font-medium">
+                                    All Features
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">AdaptiveMax Pro</h3>
+                                <p class="text-gray-600 text-sm mb-3">Maximum adaptability with cutting-edge smart technology</p>
+                                <div class="flex items-center space-x-2 mb-3">
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-smartphone-line text-primary text-xs"></i>
+                                    </div>
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-lifebuoy-line text-primary text-xs"></i>
+                                    </div>
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-sun-line text-primary text-xs"></i>
+                                    </div>
+                                    <div class="w-4 h-4 bg-primary/10 rounded flex items-center justify-center">
+                                        <i class="ri-heart-line text-primary text-xs"></i>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <div class="flex items-center space-x-1">
+                                        <div class="flex text-primary">
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                            <i class="ri-star-fill text-sm"></i>
+                                        </div>
+                                        <span class="text-gray-500 text-sm">(73)</span>
+                                    </div>
+                                    <span class="text-gray-500 text-sm">Ages 6-16</span>
+                                </div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-2xl font-bold text-primary">₹7,799</span>
+                                    <button class="quick-view-btn text-primary text-sm hover:underline">Quick View</button>
+                                </div>
+                                <button class="w-full bg-primary text-white py-2 !rounded-button font-medium hover:bg-secondary transition-colors add-to-cart whitespace-nowrap" data-product-id="6">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-panel" class="fixed top-0 right-0 h-full w-96 bg-white shadow-2xl z-50 cart-slide">
+        <div class="p-6 border-b border-gray-200">
+            <div class="flex justify-between items-center">
+                <h3 class="text-lg font-semibold text-gray-900">Shopping Cart</h3>
+                <button id="cart-close" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100">
+                    <i class="ri-close-line text-gray-600"></i>
+                </button>
+            </div>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+            <div class="text-center text-gray-500 py-12">
+                <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="ri-shopping-cart-line text-2xl text-gray-400"></i>
+                </div>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="p-6 border-t border-gray-200">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-lg font-semibold text-gray-900">Total:</span>
+                <span id="cart-total" class="text-lg font-bold text-primary">₹0</span>
+            </div>
+            <button class="w-full bg-primary text-white py-3 !rounded-button font-semibold hover:bg-secondary transition-colors whitespace-nowrap">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <div id="product-modal" class="fixed inset-0 bg-black/50 modal-backdrop z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900">Product Details</h3>
+                        <button id="modal-close" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100">
+                            <i class="ri-close-line text-gray-600"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <img id="modal-image" src="" alt="" class="w-full h-80 object-cover rounded-lg">
+                            <div class="grid grid-cols-3 gap-2 mt-4">
+                                <img src="https://readdy.ai/api/search-image?query=Close-up%20detail%20of%20adaptive%20swimsuit%20fabric%20texture%20and%20smart%20technology%20sensors%2C%20high%20quality%20materials%2C%20clean%20white%20background%2C%20product%20detail%20photography&width=150&height=150&seq=detail1&orientation=squarish" alt="Detail 1" class="w-full h-20 object-cover rounded cursor-pointer">
+                                <img src="https://readdy.ai/api/search-image?query=Adaptive%20swimsuit%20adjustable%20straps%20and%20accessibility%20features%20close-up%2C%20inclusive%20design%20elements%2C%20clean%20white%20background%2C%20product%20detail%20photography&width=150&height=150&seq=detail2&orientation=squarish" alt="Detail 2" class="w-full h-20 object-cover rounded cursor-pointer">
+                                <img src="https://readdy.ai/api/search-image?query=Smart%20swimsuit%20safety%20monitoring%20technology%20and%20sensors%20detail%2C%20innovative%20features%2C%20clean%20white%20background%2C%20product%20detail%20photography&width=150&height=150&seq=detail3&orientation=squarish" alt="Detail 3" class="w-full h-20 object-cover rounded cursor-pointer">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 id="modal-title" class="text-xl font-semibold text-gray-900 mb-2"></h4>
+                            <div class="flex items-center space-x-2 mb-4">
+                                <div class="flex text-primary">
+                                    <i class="ri-star-fill text-sm"></i>
+                                    <i class="ri-star-fill text-sm"></i>
+                                    <i class="ri-star-fill text-sm"></i>
+                                    <i class="ri-star-fill text-sm"></i>
+                                    <i class="ri-star-fill text-sm"></i>
+                                </div>
+                                <span class="text-gray-500 text-sm">(127 reviews)</span>
+                            </div>
+                            <p id="modal-price" class="text-3xl font-bold text-primary mb-4"></p>
+                            <p id="modal-description" class="text-gray-600 mb-6"></p>
+                            
+                            <div class="space-y-4 mb-6">
+                                <div>
+                                    <h5 class="font-medium text-gray-900 mb-2">Size</h5>
+                                    <div class="flex space-x-2">
+                                        <button class="px-4 py-2 border border-gray-300 !rounded-button text-sm hover:border-primary hover:text-primary transition-colors">XS</button>
+                                        <button class="px-4 py-2 border border-gray-300 !rounded-button text-sm hover:border-primary hover:text-primary transition-colors">S</button>
+                                        <button class="px-4 py-2 border border-primary bg-primary text-white !rounded-button text-sm">M</button>
+                                        <button class="px-4 py-2 border border-gray-300 !rounded-button text-sm hover:border-primary hover:text-primary transition-colors">L</button>
+                                        <button class="px-4 py-2 border border-gray-300 !rounded-button text-sm hover:border-primary hover:text-primary transition-colors">XL</button>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-medium text-gray-900 mb-2">Features</h5>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">Smart Monitoring</span>
+                                        <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">Buoyancy Control</span>
+                                        <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full">UV Protection</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex space-x-4 mb-6">
+                                <button class="flex-1 bg-primary text-white py-3 !rounded-button font-semibold hover:bg-secondary transition-colors whitespace-nowrap">
+                                    Add to Cart
+                                </button>
+                                <button class="px-6 py-3 border border-primary text-primary !rounded-button font-semibold hover:bg-primary hover:text-white transition-colors whitespace-nowrap">
+                                    Size Guide
+                                </button>
+                            </div>
+                            
+                            <div class="border-t border-gray-200 pt-6">
+                                <h5 class="font-medium text-gray-900 mb-4">Customer Reviews</h5>
+                                <div class="space-y-4">
+                                    <div class="border-b border-gray-100 pb-4">
+                                        <div class="flex items-center space-x-2 mb-2">
+                                            <div class="flex text-primary">
+                                                <i class="ri-star-fill text-sm"></i>
+                                                <i class="ri-star-fill text-sm"></i>
+                                                <i class="ri-star-fill text-sm"></i>
+                                                <i class="ri-star-fill text-sm"></i>
+                                                <i class="ri-star-fill text-sm"></i>
+                                            </div>
+                                            <span class="font-medium text-gray-900">Sarah Mitchell</span>
+                                            <span class="text-gray-500 text-sm">Verified Purchase</span>
+                                        </div>
+                                        <p class="text-gray-600 text-sm">Perfect fit for my daughter with cerebral palsy. The adaptive features make it so easy for her to put on independently.</p>
+                                    </div>
+                                    <div class="border-b border-gray-100 pb-4">
+                                        <div class="flex items-center space-x-2 mb-2">
+                                            <div class="flex text-primary">
+                                                <i class="ri-star-fill text-sm"></i>
+                                                <i class="ri-star-fill text-sm"></i>
+                                                <i class="ri-star-fill text-sm"></i>
+                                                <i class="ri-star-fill text-sm"></i>
+                                                <i class="ri-star-fill text-sm"></i>
+                                            </div>
+                                            <span class="font-medium text-gray-900">David Chen</span>
+                                            <span class="text-gray-500 text-sm">Verified Purchase</span>
+                                        </div>
+                                        <p class="text-gray-600 text-sm">The safety monitoring gives us such peace of mind. Excellent quality and the customer service was outstanding.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="size-guide" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Size Guide</h2>
+                <p class="text-xl text-gray-600">Find the perfect fit for your child</p>
+            </div>
+            
+            <div class="bg-gray-50 rounded-xl p-8">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b border-gray-200">
+                                <th class="text-left py-3 px-4 font-semibold text-gray-900">Size</th>
+                                <th class="text-left py-3 px-4 font-semibold text-gray-900">Age Range</th>
+                                <th class="text-left py-3 px-4 font-semibold text-gray-900">Chest (cm)</th>
+                                <th class="text-left py-3 px-4 font-semibold text-gray-900">Waist (cm)</th>
+                                <th class="text-left py-3 px-4 font-semibold text-gray-900">Height (cm)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-3 px-4 font-medium">XS</td>
+                                <td class="py-3 px-4">2-4 years</td>
+                                <td class="py-3 px-4">51-56</td>
+                                <td class="py-3 px-4">48-53</td>
+                                <td class="py-3 px-4">86-104</td>
+                            </tr>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-3 px-4 font-medium">S</td>
+                                <td class="py-3 px-4">5-6 years</td>
+                                <td class="py-3 px-4">56-61</td>
+                                <td class="py-3 px-4">53-58</td>
+                                <td class="py-3 px-4">104-116</td>
+                            </tr>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-3 px-4 font-medium">M</td>
+                                <td class="py-3 px-4">7-10 years</td>
+                                <td class="py-3 px-4">61-66</td>
+                                <td class="py-3 px-4">58-63</td>
+                                <td class="py-3 px-4">116-140</td>
+                            </tr>
+                            <tr class="border-b border-gray-100">
+                                <td class="py-3 px-4 font-medium">L</td>
+                                <td class="py-3 px-4">11-13 years</td>
+                                <td class="py-3 px-4">66-71</td>
+                                <td class="py-3 px-4">63-68</td>
+                                <td class="py-3 px-4">140-158</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-medium">XL</td>
+                                <td class="py-3 px-4">14-16 years</td>
+                                <td class="py-3 px-4">71-76</td>
+                                <td class="py-3 px-4">68-73</td>
+                                <td class="py-3 px-4">158-170</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="mt-8 p-6 bg-primary/5 rounded-lg">
+                    <h4 class="font-semibold text-gray-900 mb-2">Adaptive Sizing Notes</h4>
+                    <ul class="text-gray-600 space-y-1 text-sm">
+                        <li>• All HAWKRE swimwear features adjustable components for a customized fit</li>
+                        <li>• Sizes accommodate various body types and mobility needs</li>
+                        <li>• Contact our sizing specialists for personalized recommendations</li>
+                        <li>• Free exchanges within 30 days if sizing isn't perfect</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-[''] text-primary mb-4">HAWKRE</h3>
+                    <p class="text-gray-300 mb-6 max-w-md">
+                        Empowering every child to experience the joy of swimming through innovative adaptive smart swimwear technology.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-primary rounded-full flex items-center justify-center hover:bg-secondary transition-colors">
+                            <i class="ri-facebook-fill text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary rounded-full flex items-center justify-center hover:bg-secondary transition-colors">
+                            <i class="ri-twitter-fill text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary rounded-full flex items-center justify-center hover:bg-secondary transition-colors">
+                            <i class="ri-instagram-fill text-white"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary rounded-full flex items-center justify-center hover:bg-secondary transition-colors">
+                            <i class="ri-youtube-fill text-white"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Products</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-primary transition-colors">AquaFlex Pro</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">SwimSafe Junior</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">SensorySwim Plus</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">AdaptiveMax Pro</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#size-guide" class="hover:text-primary transition-colors">Size Guide</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Care Instructions</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Returns & Exchanges</a></li>
+                        <li><a href="#contact" class="hover:text-primary transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 HAWKRE. All rights reserved. Making swimming accessible for every child.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script id="cart-functionality">
+        document.addEventListener('DOMContentLoaded', function() {
+            let cart = [];
+            let compareList = [];
+            
+            const cartToggle = document.getElementById('cart-toggle');
+            const cartPanel = document.getElementById('cart-panel');
+            const cartClose = document.getElementById('cart-close');
+            const cartCount = document.getElementById('cart-count');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            function updateCartUI() {
+                cartCount.textContent = cart.length;
+                
+                if (cart.length === 0) {
+                    cartItems.innerHTML = `
+                        <div class="text-center text-gray-500 py-12">
+                            <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="ri-shopping-cart-line text-2xl text-gray-400"></i>
+                            </div>
+                            <p>Your cart is empty</p>
+                        </div>
+                    `;
+                    cartTotal.textContent = '₹0';
+                } else {
+                    const total = cart.reduce((sum, item) => sum + item.price, 0);
+                    cartTotal.textContent = `₹${total.toLocaleString()}`;
+                    
+                    cartItems.innerHTML = cart.map(item => `
+                        <div class="flex items-center space-x-4 py-4 border-b border-gray-100">
+                            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded">
+                            <div class="flex-1">
+                                <h4 class="font-medium text-gray-900">${item.name}</h4>
+                                <p class="text-gray-600 text-sm">Size: M</p>
+                                <p class="font-semibold text-primary">₹${item.price.toLocaleString()}</p>
+                            </div>
+                            <button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 remove-item" data-id="${item.id}">
+                                <i class="ri-close-line text-gray-600"></i>
+                            </button>
+                        </div>
+                    `).join('');
+                }
+            }
+            
+            cartToggle.addEventListener('click', () => {
+                cartPanel.classList.add('open');
+            });
+            
+            cartClose.addEventListener('click', () => {
+                cartPanel.classList.remove('open');
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (e.target.classList.contains('add-to-cart')) {
+                    const productId = e.target.dataset.productId;
+                    const productCard = e.target.closest('.product-card');
+                    const productData = JSON.parse(productCard.dataset.product);
+                    
+                    cart.push({
+                        id: productData.id,
+                        name: productData.name,
+                        price: productData.price,
+                        image: productCard.querySelector('img').src
+                    });
+                    
+                    updateCartUI();
+                    cartPanel.classList.add('open');
+                }
+                
+                if (e.target.classList.contains('remove-item')) {
+                    const itemId = parseInt(e.target.dataset.id);
+                    cart = cart.filter(item => item.id !== itemId);
+                    updateCartUI();
+                }
+            });
+            
+            updateCartUI();
+        });
+    </script>
+
+    <script id="filter-functionality">
+        document.addEventListener('DOMContentLoaded', function() {
+            const priceRange = document.getElementById('price-range');
+            const priceValue = document.getElementById('price-value');
+            const filterCheckboxes = document.querySelectorAll('.filter-checkbox');
+            const productCards = document.querySelectorAll('.product-card');
+            
+            priceRange.addEventListener('input', function() {
+                priceValue.textContent = `₹${parseInt(this.value).toLocaleString()}`;
+            });
+            
+            function applyFilters() {
+                const activeFilters = {
+                    age: [],
+                    size: [],
+                    features: [],
+                    rating: [],
+                    maxPrice: parseInt(priceRange.value)
+                };
+                
+                filterCheckboxes.forEach(checkbox => {
+                    if (checkbox.checked) {
+                        const filterType = checkbox.dataset.filter;
+                        activeFilters[filterType].push(checkbox.value);
+                    }
+                });
+                
+                productCards.forEach(card => {
+                    const product = JSON.parse(card.dataset.product);
+                    let shouldShow = true;
+                    
+                    if (product.price > activeFilters.maxPrice) {
+                        shouldShow = false;
+                    }
+                    
+                    if (activeFilters.age.length > 0) {
+                        const productAgeRange = product.age;
+                        const matchesAge = activeFilters.age.some(ageRange => {
+                            return productAgeRange.includes(ageRange.split('-')[0]) || 
+                                   productAgeRange.includes(ageRange.split('-')[1]);
+                        });
+                        if (!matchesAge) shouldShow = false;
+                    }
+                    
+                    if (activeFilters.features.length > 0) {
+                        const hasFeature = activeFilters.features.some(feature => 
+                            product.features.includes(feature)
+                        );
+                        if (!hasFeature) shouldShow = false;
+                    }
+                    
+                    if (activeFilters.rating.length > 0) {
+                        const minRating = Math.min(...activeFilters.rating.map(r => parseInt(r)));
+                        if (product.rating < minRating) shouldShow = false;
+                    }
+                    
+                    card.style.display = shouldShow ? 'block' : 'none';
+                });
+            }
+            
+            filterCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', applyFilters);
+            });
+            
+            priceRange.addEventListener('input', applyFilters);
+        });
+    </script>
+
+    <script id="modal-functionality">
+        document.addEventListener('DOMContentLoaded', function() {
+            const modal = document.getElementById('product-modal');
+            const modalClose = document.getElementById('modal-close');
+            const quickViewButtons = document.querySelectorAll('.quick-view-btn');
+            
+            quickViewButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productCard = this.closest('.product-card');
+                    const product = JSON.parse(productCard.dataset.product);
+                    const image = productCard.querySelector('img').src;
+                    
+                    document.getElementById('modal-image').src = image;
+                    document.getElementById('modal-title').textContent = product.name;
+                    document.getElementById('modal-price').textContent = `₹${product.price.toLocaleString()}`;
+                    document.getElementById('modal-description').textContent = 
+                        `This adaptive swimwear is designed specifically for children aged ${product.age} years. 
+                        Features advanced technology and comfort-focused design to ensure every child can enjoy swimming safely.`;
+                    
+                    modal.classList.remove('hidden');
+                });
+            });
+            
+            modalClose.addEventListener('click', function() {
+                modal.classList.add('hidden');
+            });
+            
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+
+    <script id="comparison-functionality">
+        document.addEventListener('DOMContentLoaded', function() {
+            let compareList = [];
+            const compareButtons = document.querySelectorAll('.compare-btn');
+            const compareCount = document.getElementById('compare-count');
+            const comparisonToggle = document.getElementById('comparison-toggle');
+            
+            function updateCompareUI() {
+                compareCount.textContent = compareList.length;
+                
+                compareButtons.forEach(btn => {
+                    const productCard = btn.closest('.product-card');
+                    const product = JSON.parse(productCard.dataset.product);
+                    const isInCompare = compareList.some(item => item.id === product.id);
+                    
+                    if (isInCompare) {
+                        btn.innerHTML = '<i class="ri-check-line text-primary text-sm"></i>';
+                        btn.classList.add('bg-primary/10');
+                    } else {
+                        btn.innerHTML = '<i class="ri-add-line text-gray-600 text-sm"></i>';
+                        btn.classList.remove('bg-primary/10');
+                    }
+                });
+            }
+            
+            compareButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productCard = this.closest('.product-card');
+                    const product = JSON.parse(productCard.dataset.product);
+                    
+                    const existingIndex = compareList.findIndex(item => item.id === product.id);
+                    
+                    if (existingIndex > -1) {
+                        compareList.splice(existingIndex, 1);
+                    } else if (compareList.length < 3) {
+                        compareList.push(product);
+                    } else {
+                        alert('You can compare up to 3 products at a time');
+                        return;
+                    }
+                    
+                    updateCompareUI();
+                });
+            });
+            
+            comparisonToggle.addEventListener('click', function() {
+                if (compareList.length < 2) {
+                    alert('Please select at least 2 products to compare');
+                    return;
+                }
+                
+                console.log('Comparison data:', compareList);
+                alert('Comparison feature coming soon!');
+            });
+            
+            updateCompareUI();
+        });
+    </script>
+</body>
+</html>

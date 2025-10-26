@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - HAWKRE</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config = { theme: { extend: { colors: { primary: '#06b6d4', secondary: '#065f46' }, borderRadius: { 'none': '0px', 'sm': '4px', DEFAULT: '8px', 'md': '12px', 'lg': '16px', 'xl': '20px', '2xl': '24px', '3xl': '32px', 'full': '9999px', 'button': '8px' } } } }</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafb;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            background-color: #F9FAFB;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #06b6d4;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        .custom-checkbox {
+            position: relative;
+            padding-left: 28px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .custom-checkbox input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 20px;
+            width: 20px;
+            background-color: #F9FAFB;
+            border: 1px solid #E5E7EB;
+            border-radius: 4px;
+        }
+
+        .custom-checkbox:hover input~.checkmark {
+            background-color: #F3F4F6;
+        }
+
+        .custom-checkbox input:checked~.checkmark {
+            background-color: #06b6d4;
+            border-color: #06b6d4;
+        }
+
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+
+        .custom-checkbox input:checked~.checkmark:after {
+            display: block;
+        }
+
+        .custom-checkbox .checkmark:after {
+            left: 7px;
+            top: 3px;
+            width: 6px;
+            height: 11px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #9CA3AF;
+        }
+
+        .password-toggle:hover {
+            color: #6B7280;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            background-color: white;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            background-color: #F9FAFB;
+            border-color: #D1D5DB;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+        <div class="text-center mb-8">
+            <div class="w-32 h-32 mx-auto mb-4">
+                <img src="Images/Logo-removebg-preview.png"
+                    alt="logo" class="w-full h-full object-contain">
+            </div>
+            <p class="text-gray-600">Welcome to HAWKRE .</p>
+        </div>
+        <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-100">
+            <form>
+                <div class="mb-4">
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email or Username</label>
+                    <div class="relative">
+                        <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        <input type="text" id="email" class="form-input pl-10"
+                            placeholder="Enter your email or username">
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-1">
+                        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                            <i class="ri-lock-line"></i>
+                        </div>
+                        <input type="password" id="password" class="form-input pl-10" placeholder="Enter your password">
+                        <div class="password-toggle" id="togglePassword">
+                            <i class="ri-eye-line"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between mb-6">
+                    <label class="custom-checkbox flex items-center">
+                        <input type="checkbox" checked>
+                        <span class="checkmark"></span>
+                        <span class="text-sm text-gray-600">Remember me</span>
+                    </label>
+                    <a href="#" class="text-sm text-primary hover:text-primary/80">Forgot password?</a>
+                </div>
+                <a href="Login.html" type="submit" id="loginButton"
+                    class="w-full bg-primary text-white py-3 rounded-button font-medium hover:bg-primary/90 transition-all flex items-center justify-center whitespace-nowrap">
+                    <span>Sign in</span>
+                    <div id="loadingSpinner" class="ml-2 hidden">
+                        <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                            </circle>
+                            <path class="opacity-75" fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                            </path>
+                        </svg>
+                    </div>
+                </a>
+            </form>
+            <div class="relative flex items-center justify-center my-6">
+                <div class="border-t border-gray-200 absolute w-full"></div>
+                <span class="bg-white px-4 text-sm text-gray-500 relative">or</span>
+            </div>
+            <div class="space-y-3">
+                <button class="social-btn">
+                    <div class="w-5 h-5 flex items-center justify-center mr-3 text-red-500">
+                        <i class="ri-google-fill"></i>
+                    </div>
+                    <span class="text-gray-700">Continue with Google</span>
+                </button>
+                <button class="social-btn">
+                    <div class="w-5 h-5 flex items-center justify-center mr-3 text-blue-600">
+                        <i class="ri-facebook-fill"></i>
+                    </div>
+                    <span class="text-gray-700">Continue with Facebook</span>
+                </button>
+            </div>
+        </div>
+        <div class="text-center mt-6">
+            <p class="text-gray-600">Already have an account? <a href="Login.html"
+                    class="text-primary font-medium hover:text-primary/80">Login</a></p>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('password');
+            togglePassword.addEventListener('click', function () {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                if (type === 'password') {
+                    togglePassword.innerHTML = '<i class="ri-eye-line"></i>';
+                } else {
+                    togglePassword.innerHTML = '<i class="ri-eye-off-line"></i>';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

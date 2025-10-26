@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAWKRE - Smart Swimwear for Every Child</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#06b6d4',
+                        secondary: '#0891b2'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+
+        .wave-animation {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 50%, #80deea 100%);
+            animation: wave 3s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        .ripple {
+            position: absolute;
+            border: 2px solid rgba(6, 182, 212, 0.3);
+            border-radius: 50%;
+            animation: ripple 2s linear infinite;
+        }
+
+        @keyframes ripple {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+
+            100% {
+                width: 100px;
+                height: 100px;
+                opacity: 0;
+            }
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-white font-['Inter']">
+    <!-- Header -->
+     <header class="bg-white/95 backdrop-blur-sm fixed w-full top-0 z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center ">
+					 <img src="Images/Logo-removebg-preview.png"
+                            alt="Logo" class="h-20 mr-0">
+                    <h1 class="font-[''] text-3xl text-primary">HAWKRE</h1>
+                    
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="Index.html" data-readdy="true" class="text-primary font-semibold">Home</a>
+                    <a href="Shop.html" class="text-gray-700 hover:text-primary transition-colors">Shop</a>
+                    <a href="#size-guide" class="text-gray-700 hover:text-primary transition-colors">Size Guide</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary transition-colors">Contact</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <div class="relative hidden md:block">
+                        <input type="text" placeholder="Search products..." class="w-64 pl-10 pr-4 py-2 border border-gray-300 !rounded-button text-sm focus:outline-none focus:border-primary">
+                        <div class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 flex items-center justify-center">
+                            <i class="ri-search-line text-gray-400 text-sm"></i>
+                        </div>
+                    </div>
+                    <button id="cart-toggle" class="relative bg-primary text-white p-2 !rounded-button hover:bg-secondary transition-colors">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-shopping-cart-line text-lg"></i>
+                        </div>
+
+                       
+                    </button>
+                      <a href="Signin.html" ><button id="cart-toggle" class="relative bg-primary text-white p-2 !rounded-button hover:bg-secondary transition-colors">
+                        <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-user-line text-lg"></i>
+                        </div>
+                    </button></a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden"
+        style="background-image: url('https://readdy.ai/api/search-image?query=Happy%20diverse%20children%20swimming%20together%20in%20a%20pool%20with%20adaptive%20swimwear%2C%20bright%20blue%20water%2C%20safe%20swimming%20environment%2C%20inclusive%20playground%2C%20soft%20natural%20lighting%2C%20warm%20atmosphere%2C%20children%20with%20different%20abilities%20enjoying%20water%20activities%20together%2C%20safety%20equipment%20visible%2C%20modern%20pool%20facility%20with%20accessibility%20features&width=1920&height=1080&seq=hero1&orientation=landscape'); background-size: cover; background-position: center;">
+        <div class="absolute inset-0 bg-gradient-to-r from-white/90 via-white/70 to-transparent"></div>
+        <!-- Animated Elements -->
+        <div class="ripple" style="top: 20%; left: 10%;"></div>
+        <div class="ripple" style="top: 60%; right: 15%; animation-delay: 1s;"></div>
+        <div class="bubble" style="top: 30%; right: 20%; width: 20px; height: 20px; animation-delay: 2s;"></div>
+        <div class="bubble" style="bottom: 40%; left: 15%; width: 15px; height: 15px; animation-delay: 4s;"></div>
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl">
+                <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
+                    Smart Swimwear for <span class="text-primary">Every Child</span>
+                </h1>
+                <p class="text-xl text-gray-700 mb-8 leading-relaxed">
+                    HAWKRE designs adaptive smart swimsuits that make swimming safe, fun, and empowering for children of
+                    all abilities.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="Shop.html"><button
+                        class="bg-primary text-white px-8 py-4 !rounded-button text-lg font-semibold hover:bg-secondary transition-colors whitespace-nowrap">
+                        Explore Collection
+                    </button></a>
+                    <button
+                        class="border-2 border-primary text-primary px-8 py-4 !rounded-button text-lg font-semibold hover:bg-primary hover:text-white transition-colors whitespace-nowrap">
+                        Watch Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- How It Works Section -->
+    <section id="features" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">How It Works</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Our innovative smart swimwear combines cutting-edge technology with adaptive design to ensure every
+                    child can enjoy swimming safely.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center p-6 bg-white rounded-xl shadow-sm card-hover">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-ruler-2-line text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Adaptive Fit</h3>
+                    <p class="text-gray-600">Adjustable sizing system that grows with your child and accommodates
+                        different body types and mobility needs.</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-xl shadow-sm card-hover">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-lifebuoy-line text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Buoyancy Control</h3>
+                    <p class="text-gray-600">Smart flotation technology that automatically adjusts to provide optimal
+                        support and confidence in water.</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-xl shadow-sm card-hover">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-sun-line text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">UV Protection</h3>
+                    <p class="text-gray-600">Advanced UPF 50+ fabric shields sensitive skin from harmful UV rays during
+                        extended water activities.</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-xl shadow-sm card-hover">
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-alarm-warning-line text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-3">Safety Alerts</h3>
+                    <p class="text-gray-600">Integrated sensors monitor water depth and movement, sending alerts to
+                        parents' smartphones for peace of mind.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Why Choose HAWKRE Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Why Choose HAWKRE</h2>
+                <p class="text-xl text-gray-600">See how our smart swimwear transforms the swimming experience</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="ri-close-line text-xl text-red-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Regular Swimwear</h3>
+                            <p class="text-gray-600">One-size-fits-all approach, limited accessibility features, basic
+                                materials, no safety monitoring</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <div
+                            class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="ri-check-line text-xl text-primary"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">HAWKRE Smart Swimwear</h3>
+                            <p class="text-gray-600">Adaptive design for all abilities, smart safety features,
+                                eco-friendly materials, real-time monitoring</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="text-center p-6 bg-primary/5 rounded-xl">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="ri-heart-line text-xl text-white"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Comfort</h4>
+                        <p class="text-sm text-gray-600">Adaptive fit technology</p>
+                    </div>
+                    <div class="text-center p-6 bg-primary/5 rounded-xl">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="ri-group-line text-xl text-white"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Inclusivity</h4>
+                        <p class="text-sm text-gray-600">Designed for all abilities</p>
+                    </div>
+                    <div class="text-center p-6 bg-primary/5 rounded-xl">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="ri-smartphone-line text-xl text-white"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Smart Tech</h4>
+                        <p class="text-sm text-gray-600">Real-time monitoring</p>
+                    </div>
+                    <div class="text-center p-6 bg-primary/5 rounded-xl">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                            <i class="ri-leaf-line text-xl text-white"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-900 mb-2">Eco-Friendly</h4>
+                        <p class="text-sm text-gray-600">Sustainable materials</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Shop Collection Section -->
+    <section id="collection" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Shop Collection</h2>
+                <p class="text-xl text-gray-600">Discover our range of adaptive smart swimwear designed for every child
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+                    <div class="aspect-w-4 aspect-h-3 bg-gray-200 relative overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=Bright%20blue%20adaptive%20swimsuit%20for%20children%20with%20special%20needs%2C%20comfortable%20design%20with%20adjustable%20straps%2C%20modern%20sporty%20style%2C%20clean%20white%20background%2C%20product%20photography%2C%20high%20quality%20fabric%20texture%2C%20inclusive%20design%20features%2C%20safety%20elements%20visible&width=400&height=300&seq=product1&orientation=landscape"
+                            alt="AquaFlex Pro" class="w-full h-64 object-cover object-top">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">AquaFlex Pro</h3>
+                        <p class="text-gray-600 mb-4">Advanced adaptive swimsuit with full smart monitoring</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl font-bold text-primary">₹6,999</span>
+                            <span class="text-sm text-gray-500">Ages 4-12</span>
+                        </div>
+                        <button
+                            class="w-full bg-primary text-white py-3 !rounded-button font-semibold hover:bg-secondary transition-colors whitespace-nowrap">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+                    <div class="aspect-w-4 aspect-h-3 bg-gray-200 relative overflow-hidden">
+                        <img src="Images/SS.jpg"
+                            alt="SwimSafe Junior" class="w-full h-64 object-cover object-top">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">SwimSafe Junior</h3>
+                        <p class="text-gray-600 mb-4">Entry-level smart swimwear with essential safety features</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl font-bold text-primary">₹4,299</span>
+                            <span class="text-sm text-gray-500">Ages 2-8</span>
+                        </div>
+                        <button
+                            class="w-full bg-primary text-white py-3 !rounded-button font-semibold hover:bg-secondary transition-colors whitespace-nowrap">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+                    <div class="aspect-w-4 aspect-h-3 bg-gray-200 relative overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=Bright%20green%20adaptive%20swimsuit%20for%20teenagers%20with%20special%20needs%2C%20sporty%20design%20with%20advanced%20accessibility%20features%2C%20modern%20cut%2C%20clean%20white%20background%2C%20product%20photography%2C%20premium%20quality%20materials%2C%20smart%20technology%20integration%20visible&width=400&height=300&seq=product3&orientation=landscape"
+                            alt="AquaTech Elite" class="w-full h-64 object-cover object-top">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">AquaTech Elite</h3>
+                        <p class="text-gray-600 mb-4">Premium smart swimwear with advanced adaptive features</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl font-bold text-primary">₹8,999</span>
+                            <span class="text-sm text-gray-500">Ages 8-16</span>
+                        </div>
+                        <button
+                            class="w-full bg-primary text-white py-3 !rounded-button font-semibold hover:bg-secondary transition-colors whitespace-nowrap">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+                    <div class="aspect-w-4 aspect-h-3 bg-gray-200 relative overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=Purple%20adaptive%20swimsuit%20for%20children%20with%20mobility%20challenges%2C%20comfortable%20design%20with%20easy%20access%20features%2C%20soft%20fabric%20texture%2C%20clean%20white%20background%2C%20product%20photography%2C%20inclusive%20design%20elements%2C%20gentle%20colors&width=400&height=300&seq=product4&orientation=landscape"
+                            alt="FlexiSwim Basic" class="w-full h-64 object-cover object-top">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">FlexiSwim Basic</h3>
+                        <p class="text-gray-600 mb-4">Comfortable adaptive swimwear with basic smart features</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl font-bold text-primary">₹2,999</span>
+                            <span class="text-sm text-gray-500">Ages 3-10</span>
+                        </div>
+                        <button
+                            class="w-full bg-primary text-white py-3 !rounded-button font-semibold hover:bg-secondary transition-colors whitespace-nowrap">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+                    <div class="aspect-w-4 aspect-h-3 bg-gray-200 relative overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=Bright%20yellow%20adaptive%20swimsuit%20for%20children%20with%20sensory%20needs%2C%20soft%20sensory-friendly%20fabric%2C%20comfortable%20fit%2C%20clean%20white%20background%2C%20product%20photography%2C%20special%20needs%20swimwear%2C%20calming%20design%20elements&width=400&height=300&seq=product5&orientation=landscape"
+                            alt="SensorySwim Plus" class="w-full h-64 object-cover object-top">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">SensorySwim Plus</h3>
+                        <p class="text-gray-600 mb-4">Specially designed for children with sensory sensitivities</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl font-bold text-primary">₹5,499</span>
+                            <span class="text-sm text-gray-500">Ages 4-14</span>
+                        </div>
+                        <button
+                            class="w-full bg-primary text-white py-3 !rounded-button font-semibold hover:bg-secondary transition-colors whitespace-nowrap">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden card-hover">
+                    <div class="aspect-w-4 aspect-h-3 bg-gray-200 relative overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=Multi-colored%20adaptive%20swimsuit%20for%20children%20with%20physical%20disabilities%2C%20innovative%20design%20with%20accessibility%20features%2C%20modern%20style%2C%20clean%20white%20background%2C%20product%20photography%2C%20premium%20adaptive%20swimwear%2C%20smart%20technology%20integration&width=400&height=300&seq=product6&orientation=landscape"
+                            alt="AdaptiveMax Pro" class="w-full h-64 object-cover object-top">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">AdaptiveMax Pro</h3>
+                        <p class="text-gray-600 mb-4">Maximum adaptability with cutting-edge smart technology</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl font-bold text-primary">₹7,799</span>
+                            <span class="text-sm text-gray-500">Ages 6-16</span>
+                        </div>
+                        <button
+                            class="w-full bg-primary text-white py-3 !rounded-button font-semibold hover:bg-secondary transition-colors whitespace-nowrap">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Parent Stories Section -->
+    <section id="stories" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Parent Stories</h2>
+                <p class="text-xl text-gray-600">Hear from families whose lives have been transformed by HAWKRE</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl">
+                    <div class="flex items-center mb-6">
+                        <img src="https://readdy.ai/api/search-image?query=Professional%20headshot%20of%20a%20smiling%20Indian%20mother%20in%20her%20thirties%2C%20warm%20expression%2C%20clean%20background%2C%20portrait%20photography%2C%20natural%20lighting%2C%20confident%20and%20caring%20appearance&width=80&height=80&seq=parent1&orientation=squarish"
+                            alt="Priya Sharma" class="w-16 h-16 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Priya Sharma</h4>
+                            <p class="text-gray-600 text-sm">Mother of Arjun, Age 8</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">
+                        "HAWKRE gave my child confidence to swim freely and safely. The adaptive design means Arjun can
+                        put it on independently, which has boosted his self-esteem tremendously."
+                    </p>
+                    <div class="flex text-primary">
+                        <i class="ri-star-fill"></i>
+                        <i class="ri-star-fill"></i>
+                        <i class="ri-star-fill"></i>
+                        <i class="ri-star-fill"></i>
+                        <i class="ri-star-fill"></i>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl">
+                    <div class="flex items-center mb-6">
+                        <img src="https://readdy.ai/api/search-image?query=Professional%20headshot%20of%20a%20smiling%20British%20father%20in%20his%20forties%2C%20kind%20expression%2C%20clean%20background%2C%20portrait%20photography%2C%20natural%20lighting%2C%20supportive%20and%20caring%20demeanor&width=80&height=80&seq=parent2&orientation=squarish"
+                            alt="Michael Johnson" class="w-16 h-16 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Michael Johnson</h4>
+                            <p class="text-gray-600 text-sm">Father of Emma, Age 6</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">
+                        "The safety alerts give us peace of mind while Emma enjoys the pool. We can finally relax and
+                        watch her have fun without constant worry about her safety in the water."
+                    </p>
+                    <div class="flex text-primary">
+                        <i class="ri-star-fill"></i>
+                        <i class="ri-star-fill"></i>
+                        <i class="ri-star-fill"></i>
+                        <i class="ri-star-fill"></i>
+                        <i class="ri-star-fill"></i>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl">
+                    <div class="flex items-center mb-6">
+                        <img src="https://readdy.ai/api/search-image?query=Professional%20headshot%20of%20a%20smiling%20Hispanic%20mother%20in%20her%20late%20thirties%2C%20warm%20and%20gentle%20expression%2C%20clean%20background%2C%20portrait%20photography%2C%20natural%20lighting%2C%20loving%20and%20protective%20appearance&width=80&height=80&seq=parent3&orientation=squarish"
+                            alt="Maria Rodriguez" class="w-16 h-16 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Maria Rodriguez</h4>
+                            <p class="text-gray-600 text-sm">Mother of Diego, Age 10</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic mb-4">
+                        "Diego's sensory sensitivities made regular swimwear uncomfortable. HAWKRE's SensorySwim Plus
+                        has been a game-changer - he actually looks forward to swimming now!"
+                    </p>
+                    <div class="flex text-primary">
+                        <i class="ri-star-fill"></i>
+                        <i class="ri-star-fill"></i>
+                        <i class="ri-star-fill"></i>
+                        <i class="ri-star-fill"></i>
+                        <i class="ri-star-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Final CTA Section -->
+    <section class="relative py-20 overflow-hidden"
+        style="background-image: url('https://readdy.ai/api/search-image?query=Serene%20underwater%20scene%20with%20gentle%20light%20rays%20filtering%20through%20clear%20blue%20water%2C%20peaceful%20aquatic%20environment%2C%20soft%20bubbles%20floating%2C%20calm%20and%20safe%20swimming%20atmosphere%2C%20clean%20and%20pure%20water%2C%20therapeutic%20and%20healing%20ambiance&width=1920&height=600&seq=cta1&orientation=landscape'); background-size: cover; background-position: center;">
+        <div class="absolute inset-0 bg-primary/80"></div>
+        <!-- Floating Bubbles -->
+        <div class="bubble" style="top: 20%; left: 10%; width: 30px; height: 30px; animation-delay: 1s;"></div>
+        <div class="bubble" style="top: 60%; right: 15%; width: 25px; height: 25px; animation-delay: 3s;"></div>
+        <div class="bubble" style="bottom: 30%; left: 20%; width: 20px; height: 20px; animation-delay: 5s;"></div>
+        <div class="relative z-10 max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h2 class="text-5xl md:text-6xl font-bold text-white mb-6">
+                Swim Smart. Swim Safe. <br>Swim <span class="font-['']">HAWKRE</span>.
+            </h2>
+            <p class="text-xl text-white/90 mb-10 max-w-2xl mx-auto">
+                Join thousands of families who have discovered the joy of inclusive, safe, and smart swimming with
+                HAWKRE adaptive swimwear.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <a href="Shop.html"><button
+                    class="bg-white text-primary px-10 py-4 !rounded-button text-lg font-semibold hover:bg-gray-100 transition-colors whitespace-nowrap">
+                    Shop Now
+                </button></a>
+                <button
+                    class="border-2 border-white text-white px-10 py-4 !rounded-button text-lg font-semibold hover:bg-white hover:text-primary transition-colors whitespace-nowrap">
+                    Learn More
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-[''] text-primary mb-4">HAWKRE</h3>
+                    <p class="text-gray-300 mb-6 max-w-md">
+                        Empowering every child to experience the joy of swimming through innovative adaptive smart
+                        swimwear technology.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#"
+                            class="w-10 h-10 bg-primary rounded-full flex items-center justify-center hover:bg-secondary transition-colors">
+                            <i class="ri-facebook-fill text-white"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-primary rounded-full flex items-center justify-center hover:bg-secondary transition-colors">
+                            <i class="ri-twitter-fill text-white"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-primary rounded-full flex items-center justify-center hover:bg-secondary transition-colors">
+                            <i class="ri-instagram-fill text-white"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-primary rounded-full flex items-center justify-center hover:bg-secondary transition-colors">
+                            <i class="ri-youtube-fill text-white"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Products</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-primary transition-colors">AquaFlex Pro</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">SwimSafe Junior</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">SensorySwim Plus</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">AdaptiveMax Pro</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-primary transition-colors">Size Guide</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Care Instructions</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Returns & Exchanges</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 HAWKRE. All rights reserved. Making swimming accessible for every child.</p>
+            </div>
+        </div>
+    </footer>
+    <script id="carousel-functionality">
+        document.addEventListener('DOMContentLoaded', function () {
+            const testimonials = document.querySelectorAll('.testimonial-card');
+            let currentIndex = 0;
+            function showTestimonial(index) {
+                testimonials.forEach((card, i) => {
+                    card.style.display = i === index ? 'block' : 'none';
+                });
+            }
+            function nextTestimonial() {
+                currentIndex = (currentIndex + 1) % testimonials.length;
+                showTestimonial(currentIndex);
+            }
+            if (testimonials.length > 0) {
+                showTestimonial(0);
+                setInterval(nextTestimonial, 5000);
+            }
+        });
+    </script>
+    <script id="smooth-scrolling">
+        document.addEventListener('DOMContentLoaded', function () {
+            const links = document.querySelectorAll('a[href^="#"]');
+            links.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+    <script id="animation-triggers">
+        document.addEventListener('DOMContentLoaded', function () {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            const animatedElements = document.querySelectorAll('.card-hover, .testimonial-card');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+
+</html>
